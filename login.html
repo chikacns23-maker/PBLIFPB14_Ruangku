@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Masuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body data-mode="user">
+  <div class="halaman-login">
+    <aside class="panel-gambar" style="background-image:url('kerja kelompok.jpg')">
+      <a href="login.html" class="logo-login">
+        <span class="logo-diamond"><span></span></span>
+        <strong>Ruang<span>Ku</span></strong>
+      </a>
+      <div class="teks-panel">
+        <h2>Ruang belajar, tinggal pilih jamnya.</h2>
+        <p>Cek ruang yang kosong, pilih tanggal dan jam, lalu ajukan peminjaman tanpa perlu datang ke pengelola.</p>
+      </div>
+      <div class="catatan-panel">Sistem reservasi ruang kampus</div>
+    </aside>
+
+    <main class="sisi-form">
+      <div class="kartu-login">
+        <a href="login.html" class="logo-login logo-mobile">
+          <span class="logo-diamond"><span></span></span>
+          <strong>Ruang<span>Ku</span></strong>
+        </a>
+
+        <h1 id="judulAuth">Masuk ke RuangKu</h1>
+        <p class="sub-login" id="subAuth">Gunakan email atau NIM yang kamu daftarkan.</p>
+
+        <div class="tab-auth" role="tablist">
+          <button type="button" role="tab" id="tabMasuk" class="aktif" aria-selected="true">Masuk</button>
+          <button type="button" role="tab" id="tabDaftar" aria-selected="false">Daftar</button>
+        </div>
+
+        <div class="pesan-auth" id="pesanAuth" role="alert"></div>
+
+        <!-- Form masuk -->
+        <form id="formMasuk" class="form-auth" novalidate>
+          <div class="field-auth">
+            <label for="inIdentitas">Email atau NIM</label>
+            <input type="text" id="inIdentitas" autocomplete="username"  />
+          </div>
+          <div class="field-auth">
+            <label for="inSandi">Password</label>
+            <div class="bungkus-sandi">
+              <input type="password" id="inSandi" autocomplete="current-password" />
+              <button type="button" class="tombol-lihat" data-target="inSandi">Lihat</button>
+            </div>
+          </div>
+          <button type="submit" class="tombol-utama">Masuk</button>
+
+        </form>
+
+        <!-- Form daftar -->
+        <form id="formDaftar" class="form-auth" hidden novalidate>
+          <div class="field-auth">
+            <label for="dfNama">Nama lengkap</label>
+            <input type="text" id="dfNama" autocomplete="name" required />
+          </div>
+          <div class="baris-2">
+            <div class="field-auth">
+              <label for="dfNim">NIM</label>
+              <input type="text" id="dfNim" inputmode="numeric" required />
+            </div>
+            <div class="field-auth">
+              <label for="dfProdi">Program studi</label>
+              <input type="text" id="dfProdi" required />
+            </div>
+          </div>
+          <div class="field-auth">
+            <label for="dfEmail">Email</label>
+            <input type="email" id="dfEmail" autocomplete="email" required />
+          </div>
+          <div class="field-auth">
+            <label for="dfSandi">Password (minimal 6 karakter)</label>
+            <div class="bungkus-sandi">
+              <input type="password" id="dfSandi" autocomplete="new-password" />
+              <button type="button" class="tombol-lihat" data-target="dfSandi">Lihat</button>
+            </div>
+          </div>
+          <div class="field-auth">
+            <label for="dfSandi2">Ulangi password</label>
+            <input type="password" id="dfSandi2" autocomplete="new-password" placeholder="Ketik ulang password" required />
+          </div>
+          <button type="submit" class="tombol-utama">Buat akun</button>
+        </form>
+
+        <p class="tautan-bawah">Pengelola ruang? <a href="login-admin.html">Masuk sebagai admin</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

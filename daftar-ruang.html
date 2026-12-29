@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Daftar Ruang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="daftar-ruang.css" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibUser();</script>
+</head>
+<body>
+  <div class="layout-daftar-ruang">
+    <!-- Sidebar -->
+    <aside class="sidebar-ruang">
+      <a href="beranda.html" class="brand-logo">
+        <span class="brand-diamond"><span></span></span>
+        <strong>Ruang<span>Ku</span></strong>
+      </a>
+
+      <nav class="nav-ruang" aria-label="Menu utama">
+        <div class="nav-label">MENU UTAMA</div>
+        <a href="beranda.html" class="nav-item">
+          <span>⊞</span>
+          <span>Beranda</span>
+        </a>
+        <a href="reservasi-saya.html" class="nav-item">
+          <span>📅</span>
+          <span>Reservasi Saya</span>
+          <span class="nav-badge" id="badgeReservasiRuang">2</span>
+        </a>
+        <a href="daftar-ruang.html" class="nav-item active">
+          <span>🚪</span>
+          <span>Daftar Ruang</span>
+        </a>
+
+        <div class="nav-label">AKUN</div>
+        <a href="profil.html" class="nav-item">
+          <span>👤</span>
+          <span>Profil Saya</span>
+        </a>
+        <a href="#" class="nav-item" onclick="RuangAuth.keluarUser(); return false;">
+          <span>🔒</span>
+          <span>Keluar</span>
+        </a>
+      </nav>
+
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-ruang">
+      <header class="topbar-ruang">
+        <div class="cari-ruang-box">
+          <span class="cari-ikon">🔍</span>
+          <input
+            type="search"
+            id="inputCariDaftarRuang"
+            placeholder="Cari nama ruang, gedung, atau status..."
+            oninput="renderDaftarRuang()"
+          />
+        </div>
+
+        <div class="topbar-kanan">
+          <button type="button" class="notif-tombol" onclick="tampilNotifRuang()" aria-label="Notifikasi">
+            🔔<span class="notif-titik"></span>
+          </button>
+          <span class="pemisah-vertikal"></span>
+          <a href="profil.html" class="profil-ringkas">
+            <span class="profil-inisial" id="inisialProfilRuang">AP</span>
+            <span class="profil-teks">
+              <strong id="namaProfilRuang">Anisa Putri</strong>
+              <small>Mahasiswa</small>
+            </span>
+            <span class="panah-profil">⌄</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="konten-daftar-ruang">
+        <div class="kepala-daftar-ruang">
+          <div>
+            <div class="label-atas">KATALOG RUANGAN</div>
+            <h1 class="judul-halaman">Daftar Ruang</h1>
+            <p class="subjudul-halaman">Pilih ruang belajar yang tersedia sesuai kebutuhan diskusi atau kelas.</p>
+          </div>
+
+          <div class="filter-status-grup">
+            <button type="button" class="btn-filter aktif" data-status="Semua" onclick="pilihFilterStatusRuang('Semua', this)">
+              Semua
+            </button>
+            <button type="button" class="btn-filter" data-status="Tersedia" onclick="pilihFilterStatusRuang('Tersedia', this)">
+              Tersedia
+            </button>
+            <button type="button" class="btn-filter" data-status="Digunakan" onclick="pilihFilterStatusRuang('Digunakan', this)">
+              Digunakan
+            </button>
+          </div>
+        </div>
+
+        <section class="grid-kartu-ruang" id="gridKartuRuang" aria-label="Daftar ruangan"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="daftar-ruang.js"></script>
+</body>
+</html>

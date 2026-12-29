@@ -1,0 +1,244 @@
+:root {
+  --blue: #1868db;
+  --blue-dark: #104fb0;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f3f5f8;
+  --white: #ffffff;
+  --green: #16a34a;
+  --green-pill: rgba(236, 253, 245, 0.96);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.booking-page {
+  min-height: 100vh;
+  padding: 28px 20px 44px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.booking-card {
+  width: 100%;
+  max-width: 980px;
+  background: var(--white);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+/* Banner Foto */
+.banner-wrap {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  background: #e5e7eb;
+}
+
+.banner-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.btn-back-float {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.btn-back-float:hover {
+  background: var(--white);
+}
+
+.status-pill {
+  position: absolute;
+  left: 28px;
+  bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--green-pill);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Body Form */
+.booking-body {
+  padding: 28px 42px 36px;
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.room-title {
+  margin: 0 0 4px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.6px;
+}
+
+.room-loc {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Baris Fasilitas */
+.specs-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 24px;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.spec-ico {
+  font-size: 16px;
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Form 2 Kolom */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-bottom: 26px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(24, 104, 219, 0.12);
+}
+
+/* Tombol Konfirmasi */
+.btn-confirm {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-confirm:hover {
+  background: var(--blue-dark);
+}
+
+.btn-confirm:active {
+  transform: scale(0.995);
+}
+
+.btn-confirm .arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Responsif */
+@media (max-width: 720px) {
+  .booking-page {
+    padding: 0;
+  }
+  .booking-card {
+    border-radius: 0;
+    border: none;
+    min-height: 100vh;
+  }
+  .booking-body {
+    padding: 22px 20px 32px;
+  }
+  .specs-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

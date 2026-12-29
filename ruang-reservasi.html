@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Ruang Tersedia & Reservasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ruang-reservasi.css" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibUser();</script>
+</head>
+<body>
+  <main class="halaman-ruang-reservasi">
+    <!-- Bagian 1: Ruang tersedia (seperti gambar kedua) -->
+    <section class="bagian-ruang-tersedia" aria-label="Ruang tersedia">
+      <div class="kepala-bagian">
+        <div>
+          <h1 class="judul-bagian">Ruang tersedia</h1>
+          <p class="subjudul-bagian">Pilih ruang yang paling sesuai dengan kebutuhanmu.</p>
+        </div>
+        <a href="daftar-ruang.html" class="tautan-lihat-semua">Lihat semua ›</a>
+      </div>
+
+      <div class="grid-kartu-tersedia" id="gridRuangTersedia"></div>
+    </section>
+
+    <!-- Bagian 2: Form Reservasi Ruang (muncul setelah tombol reservasi ditekan, seperti gambar pertama) -->
+    <div class="overlay-form-reservasi" id="overlayFormReservasi" hidden onclick="tutupSaatKlikLuar(event)">
+      <section class="kartu-form-reservasi" role="dialog" aria-modal="true" aria-labelledby="judulRuangDipilih">
+        <div class="banner-ruang-form">
+          <img
+            id="fotoRuangDipilih"
+            src="kerja kelompok.jpg"
+            alt="Foto ruang"
+            onerror="this.onerror=null; this.src='kerja kelompok.jpg';"
+          />
+          <span class="lencana-status-form" id="statusRuangDipilih">Tersedia</span>
+          <button type="button" class="tombol-tutup-form" onclick="tutupFormReservasi()" aria-label="Tutup form">
+            ✕
+          </button>
+        </div>
+
+        <div class="isi-form-reservasi">
+          <div class="label-kecil-reservasi">RESERVASI RUANG</div>
+          <h2 class="judul-ruang-form" id="judulRuangDipilih">Ruang A1</h2>
+          <p class="lokasi-ruang-form" id="lokasiRuangDipilih">Gedung A · Lantai 1</p>
+
+          <div class="deret-fasilitas" id="deretFasilitasRuang"></div>
+
+          <form id="formReservasiRuang" onsubmit="konfirmasiReservasiRuang(event)">
+            <div class="grid-input-2">
+              <div class="kolom-input" style="grid-column:1/-1">
+                <label for="inputTanggalReservasi">Tanggal</label>
+                <input type="date" id="inputTanggalReservasi" required />
+              </div>
+
+              <div class="kolom-input">
+                <label for="inputMulaiReservasi">Jam mulai</label>
+                <input type="time" id="inputMulaiReservasi" value="09:00" required />
+              </div>
+
+              <div class="kolom-input">
+                <label for="inputSelesaiReservasi">Jam selesai</label>
+                <input type="time" id="inputSelesaiReservasi" value="11:00" required />
+              </div>
+            </div>
+
+            <div class="grid-input-2">
+              <div class="kolom-input">
+                <label for="inputJumlahOrang">Jumlah orang</label>
+                <input type="number" id="inputJumlahOrang" min="1" max="100" value="3" required />
+              </div>
+
+              <div class="kolom-input">
+                <label for="inputKeperluanReservasi">Keperluan</label>
+                <select id="inputKeperluanReservasi" required>
+                  <option value="Belajar kelompok" selected>Belajar kelompok</option>
+                  <option value="Diskusi tugas PBL">Diskusi tugas PBL</option>
+                  <option value="Rapat organisasi">Rapat organisasi</option>
+                  <option value="Presentasi / latihan">Presentasi / latihan</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="infoJamReservasi" style="margin:0 0 12px;font-size:12px;color:#6b7280;"></p>
+
+          <button type="submit" class="tombol-konfirmasi-reservasi">
+              Konfirmasi Reservasi ›
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="ruang-reservasi.js"></script>
+</body>
+</html>

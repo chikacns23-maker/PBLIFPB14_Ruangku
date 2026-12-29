@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Reservasi Ruang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pinjaman.css" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibUser();</script>
+</head>
+<body>
+  <div class="booking-page">
+    <main class="booking-card">
+      <!-- Banner Foto Atas -->
+      <div class="banner-wrap">
+        <img
+          id="fotoRuang"
+          src="kerja kelompok.jpg"
+          alt="Foto Ruang Belajar"
+          onerror="this.onerror=null; this.src='kerja kelompok.jpg';"
+        />
+        <button type="button" class="btn-back-float" onclick="kembaliKeDaftar()" aria-label="Kembali">
+          ‹ Kembali
+        </button>
+        <span class="status-pill" id="statusRuangBadge">Tersedia</span>
+      </div>
+
+      <!-- Konten Form -->
+      <div class="booking-body">
+        <div class="kicker">RESERVASI RUANG</div>
+        <h1 class="room-title" id="namaRuang">Ruang A1</h1>
+        <p class="room-loc" id="lokasiRuang">Gedung A · Lantai 1</p>
+
+        <!-- Baris Info Kapasitas & Fasilitas -->
+        <div class="specs-row">
+          <div class="spec-item">
+            <span class="spec-ico">👥</span>
+            <span id="kapasitasRuang">10 orang</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-ico">📶</span>
+            <span>WIFI</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-ico">❄️</span>
+            <span>AC</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-ico">🖥️</span>
+            <span>Proyektor</span>
+          </div>
+        </div>
+
+        <!-- Form Input -->
+        <form id="formReservasi" class="booking-form" onsubmit="submitReservasi(event)">
+          <div class="form-grid">
+            <div class="field-group" style="grid-column:1/-1">
+              <label for="inputTanggal">Tanggal</label>
+              <input type="date" id="inputTanggal" required />
+            </div>
+
+            <div class="field-group">
+                <label for="inputMulai">Jam mulai</label>
+                <input type="time" id="inputMulai" value="09:00" required />
+              </div>
+
+              <div class="field-group">
+                <label for="inputSelesai">Jam selesai</label>
+                <input type="time" id="inputSelesai" value="11:00" required />
+              </div>
+
+            <div class="field-group">
+              <label for="inputJumlahOrang">Jumlah orang</label>
+              <input type="number" id="inputJumlahOrang" min="1" max="20" value="3" required />
+            </div>
+
+            <div class="field-group">
+              <label for="inputKeperluan">Keperluan</label>
+              <select id="inputKeperluan" required>
+                <option value="Belajar kelompok" selected>Belajar kelompok</option>
+                <option value="Diskusi proyek PBL">Diskusi proyek PBL</option>
+                <option value="Presentasi & latihan">Presentasi & latihan</option>
+                <option value="Belajar mandiri">Belajar mandiri</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="infoJam" style="margin:0 0 12px;font-size:12px;color:#6b7280;"></p>
+
+          <button type="submit" class="btn-confirm">
+            <span>Konfirmasi Reservasi</span>
+            <span class="arrow">›</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="pinjaman.js"></script>
+</body>
+</html>

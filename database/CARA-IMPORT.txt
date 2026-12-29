@@ -1,0 +1,36 @@
+CARA MENJALANKAN RuangKu (PHP + MySQL)
+
+1. Salin folder "ruangz" ke:
+     XAMPP   : C:\xampp\htdocs\ruangz
+     Laragon : C:\laragon\www\ruangz
+2. Jalankan Apache dan MySQL.
+3. Buka http://localhost/phpmyadmin > tab "Import" > pilih database/ruangku.sql > Go.
+   (Database "ruangku" otomatis dibuat berisi tabel admin, pengguna, ruang, reservasi.)
+4. Kalau user/password MySQL kamu bukan root/kosong, ubah di api/config.php.
+5. Buka http://localhost/ruangz/login.html
+   PENTING: harus lewat http://localhost, JANGAN klik dua kali file .html
+   (file:// tidak bisa menjalankan PHP).
+
+Akun contoh:
+  Mahasiswa : anisa.putri@kampus.ac.id  /  mahasiswa123   (atau pakai NIM 2201040021)
+  Admin     : admin  /  admin123
+Ganti password admin sebelum dipakai sungguhan.
+
+Kalau pakai hosting yang tidak mengizinkan CREATE DATABASE:
+buat database lewat panel hosting, hapus baris "CREATE DATABASE ..." dan
+"USE ruangku;" di file SQL, import, lalu sesuaikan DB_NAME/DB_USER/DB_PASS
+di api/config.php.
+
+ISI FOLDER api/
+  config.php     koneksi database + fungsi bantu
+  auth.php       login, daftar, login admin, logout
+  data.php       ambil sesi, daftar ruang, daftar reservasi
+  reservasi.php  buat, batalkan, ubah status (admin)
+  ruang.php      tambah/edit/hapus ruang (admin)
+  profil.php     ubah profil & foto mahasiswa
+  pengguna.php   daftar & tambah mahasiswa (admin)
+
+Password disimpan dengan password_hash() (bcrypt), sesi login memakai
+session PHP, dan semua query memakai prepared statement (aman dari SQL injection).
+Server juga mengecek bentrok jadwal, jadi dua orang tidak bisa memesan
+ruang pada jam yang bertindihan. Lama peminjaman paling banyak 5 jam.

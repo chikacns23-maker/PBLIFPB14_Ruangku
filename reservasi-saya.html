@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Reservasi Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="reservasi-saya.css" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibUser();</script>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <a href="beranda.html" class="brand-logo">
+        <span class="brand-diamond"><span></span></span>
+        <strong>Ruang<span>Ku</span></strong>
+      </a>
+
+      <nav class="side-nav" aria-label="Menu utama">
+        <div class="nav-group-label">MENU UTAMA</div>
+        <a href="beranda.html" class="nav-link">
+          <span class="nav-ico">⊞</span>
+          <span>Beranda</span>
+        </a>
+        <a href="reservasi-saya.html" class="nav-link active">
+          <span class="nav-ico">📅</span>
+          <span>Reservasi Saya</span>
+          <span class="nav-badge" id="badgeReservasi">2</span>
+        </a>
+        <a href="daftar-ruang.html" class="nav-link">
+          <span class="nav-ico">🚪</span>
+          <span>Daftar Ruang</span>
+        </a>
+
+        <div class="nav-group-label">AKUN</div>
+        <a href="profil.html" class="nav-link">
+          <span class="nav-ico">👤</span>
+          <span>Profil Saya</span>
+        </a>
+        <a href="#" class="nav-link" onclick="RuangAuth.keluarUser(); return false;">
+          <span class="nav-ico">🔒</span>
+          <span>Keluar</span>
+        </a>
+      </nav>
+
+         
+    </aside>
+
+    <!-- Konten Utama Kanan -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="search" id="inputCariReservasi" placeholder="Cari ruang belajar..." oninput="renderReservasi()" />
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="notif-btn" onclick="tampilkanNotif()" aria-label="Notifikasi">
+            🔔<span class="notif-dot"></span>
+          </button>
+          <span class="v-divider"></span>
+          <a href="profil.html" class="user-chip">
+            <span class="user-initials" id="inisialUser">AP</span>
+            <span class="user-text">
+              <strong id="namaTopbar">Anisa Putri</strong>
+              <small id="roleTopbar">Mahasiswa</small>
+            </span>
+            <span class="chev">⌄</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <div class="sub-label">JADWAL SAYA</div>
+            <h1 class="page-title">Reservasi Saya</h1>
+            <p class="page-sub">Pantau dan kelola semua reservasi ruang belajarmu.</p>
+          </div>
+          <button type="button" class="btn-primary-add" onclick="bukaBuatReservasi()">
+            <span>+</span> Buat Reservasi
+          </button>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="aktif" onclick="gantiTab('aktif')">
+            Aktif <span class="tab-badge" id="badgeTabAktif">2</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="riwayat" onclick="gantiTab('riwayat')">
+            Riwayat
+          </button>
+        </div>
+
+        <div class="reservation-list" id="daftarReservasi"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="reservasi-saya.js"></script>
+</body>
+</html>

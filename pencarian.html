@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Pencarian</title>
+  <link rel="stylesheet" href="pencarian.css" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibUser();</script>
+</head>
+<body>
+  <header class="topbar-pencarian">
+    <div class="kotak-cari">
+      <span class="ikon-cari">🔍</span>
+      <input
+        type="search"
+        id="inputCariPencarian"
+        placeholder="Cari nama, tanggal, atau status..."
+        oninput="jalankanPencarian()"
+      />
+    </div>
+  </header>
+
+  <main class="wadah-hasil-cari">
+    <p class="info-hasil" id="infoHasilCari">Menampilkan semua data.</p>
+    <div class="daftar-hasil-cari" id="daftarHasilCari"></div>
+  </main>
+
+  <script src="pencarian.js"></script>
+</body>
+</html>

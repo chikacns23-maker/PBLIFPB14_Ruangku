@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Login Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body data-mode="admin" class="mode-admin">
+  <div class="halaman-login">
+    <aside class="panel-gambar" style="background-image:url('luas.jpg')">
+      <a href="login-admin.html" class="logo-login">
+        <span class="logo-diamond"><span></span></span>
+        <strong>Ruang<span>Ku</span></strong>
+      </a>
+      <div class="teks-panel">
+        <h2>Panel pengelola ruang.</h2>
+        <p>Setujui atau tolak reservasi, ubah status ruang, dan tambah ruang baru. Halaman ini hanya untuk pengelola.</p>
+      </div>
+      <div class="catatan-panel">Akses terbatas</div>
+    </aside>
+
+    <main class="sisi-form">
+      <div class="kartu-login">
+        <a href="login-admin.html" class="logo-login logo-mobile">
+          <span class="logo-diamond"><span></span></span>
+          <strong>Ruang<span>Ku</span></strong>
+        </a>
+
+        <h1>Masuk sebagai admin</h1>
+        <p class="sub-login">Masukkan username dan password pengelola untuk membuka panel admin.</p>
+
+        <div class="pesan-auth" id="pesanAuth" role="alert"></div>
+
+        <form id="formAdmin" class="form-auth" novalidate>
+          <div class="field-auth">
+            <label for="adUser">Username</label>
+            <input type="text" id="adUser" autocomplete="username"  />
+          </div>
+          <div class="field-auth">
+            <label for="adSandi">Password</label>
+            <div class="bungkus-sandi">
+              <input type="password" id="adSandi" autocomplete="current-password"  />
+              <button type="button" class="tombol-lihat" data-target="adSandi">Lihat</button>
+            </div>
+          </div>
+          <button type="submit" class="tombol-utama">Masuk ke panel admin</button>
+
+        </form>
+
+        <p class="tautan-bawah"><a href="login.html">Kembali ke login mahasiswa</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

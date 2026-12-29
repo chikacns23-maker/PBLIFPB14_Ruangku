@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Panel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="panel-admin.css?v=2" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibAdmin();</script>
+</head>
+<body>
+  <div class="tata-letak-panel">
+    <aside class="sidebar-panel">
+      <a href="beranda.html" class="logo-panel">
+        <span class="ikon-diamond-panel"><span></span></span>
+        <strong>Ruang<span>Ku</span></strong>
+      </a>
+
+      <nav class="nav-panel" aria-label="Menu utama">
+        <div class="label-grup-nav">MENU UTAMA</div>
+        <a href="beranda.html" class="tautan-nav">
+          <span>⊞</span>
+          <span>Beranda</span>
+        </a>
+        <a href="reservasi-saya.html" class="tautan-nav">
+          <span>📅</span>
+          <span>Reservasi Saya</span>
+          <span class="lencana-nav" id="lencanaReservasiPanel">2</span>
+        </a>
+        <a href="daftar-ruang.html" class="tautan-nav">
+          <span>🚪</span>
+          <span>Daftar Ruang</span>
+        </a>
+
+        <div class="label-grup-nav">AKUN</div>
+        <a href="profil.html" class="tautan-nav">
+          <span>👤</span>
+          <span>Profil Saya</span>
+        </a>
+        <a href="#pengguna" class="tautan-nav">
+          <span>👥</span>
+          <span>Data Pengguna</span>
+        </a>
+      </nav>
+
+      <div class="bawah-sidebar-panel">
+        <div class="kartu-mode-panel aktif">
+          <div class="kiri-mode-panel">
+            <span class="huruf-panel">A</span>
+            <div>
+              <strong>Mode Admin</strong>
+              <small>Kelola RuangKu</small>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="sakelar-panel nyala"
+            id="tombolSakelarPanel"
+            onclick="tutupPanelAdmin()"
+            aria-label="Keluar dari Mode Admin" title="Keluar dari Mode Admin"
+          >
+            <span></span>
+          </button>
+        </div>
+
+       
+          
+    </aside>
+
+    <div class="area-utama-panel">
+      <header class="topbar-panel">
+        <div class="kotak-cari-panel">
+          <span class="ikon-cari-panel">🔍</span>
+          <input
+            type="search"
+            id="inputCariPanelUtama"
+            placeholder="Cari nama, tanggal, atau status..."
+            oninput="muatUlangPanelAdmin()"
+          />
+        </div>
+
+        <div class="kanan-topbar-panel">
+          <button type="button" class="tombol-notif-panel" onclick="tampilNotifPanel()" aria-label="Notifikasi">
+            🔔<span class="titik-notif"></span>
+          </button>
+          <span class="garis-pemisah"></span>
+          <a href="profil.html" class="chip-pengguna-panel">
+            <span class="inisial-pengguna-panel" id="inisialPenggunaPanel">AP</span>
+            <span class="teks-pengguna-panel">
+              <strong id="namaPenggunaPanel">Administrator</strong>
+              <small>Admin</small>
+            </span>
+            <span class="panah-kecil">⌄</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="konten-panel">
+        <div id="tampilanDashboard">
+        <div class="kepala-halaman-panel">
+          <div>
+            <div class="label-panel-kecil">PANEL PENGELOLA</div>
+            <h1 class="judul-panel">Dashboard Admin</h1>
+            <p class="subjudul-panel">Pantau aktivitas dan kelola reservasi ruang kampus.</p>
+          </div>
+          <button type="button" class="tombol-tambah-ruang" onclick="bukaFormRuangPanel()">
+            <span>+</span> Tambah Ruang
+          </button>
+        </div>
+
+        <section class="grid-statistik-panel" aria-label="Ringkasan statistik">
+          <article class="kartu-statistik">
+            <div class="ikon-stat biru">🚪</div>
+            <div>
+              <span class="label-stat">Total Ruang</span>
+              <strong class="nilai-stat" id="angkaTotalRuangPanel">6</strong>
+              <small class="catatan-stat naik">+1 bulan ini</small>
+            </div>
+          </article>
+
+          <article class="kartu-statistik">
+            <div class="ikon-stat hijau">✓</div>
+            <div>
+              <span class="label-stat">Ruang Tersedia</span>
+              <strong class="nilai-stat" id="angkaRuangTersediaPanel">4</strong>
+              <small class="catatan-stat">Siap digunakan</small>
+            </div>
+          </article>
+
+          <article class="kartu-statistik">
+            <div class="ikon-stat kuning">📅</div>
+            <div>
+              <span class="label-stat">Reservasi Aktif</span>
+              <strong class="nilai-stat" id="angkaReservasiAktifPanel">2</strong>
+              <small class="catatan-stat"><span id="angkaHariIniPanel">2</span> hari ini</small>
+            </div>
+          </article>
+
+          <article class="kartu-statistik">
+            <div class="ikon-stat ungu">👥</div>
+            <div>
+              <span class="label-stat">Total Pengguna</span>
+              <strong class="nilai-stat" id="angkaTotalPenggunaPanel">128</strong>
+              <small class="catatan-stat naik">+12% bulan ini</small>
+            </div>
+          </article>
+        </section>
+
+        <div class="grid-bawah-panel">
+          <section class="kotak-panel">
+            <div class="kepala-kotak-panel">
+              <div>
+                <h2>Reservasi terbaru</h2>
+                <p>Permintaan reservasi dari pengguna</p>
+              </div>
+              <a href="reservasi-saya.html" class="tautan-biru-panel">Semua reservasi</a>
+            </div>
+
+            <div class="bungkus-tabel-panel">
+              <table class="tabel-panel">
+                <thead>
+                  <tr>
+                    <th>PEMINJAM</th>
+                    <th>RUANG</th>
+                    <th>JADWAL</th>
+                    <th>STATUS</th>
+                    <th>AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="bodyTabelReservasiPanel"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="kotak-panel">
+            <div class="kepala-kotak-panel">
+              <div>
+                <h2>Status ruang</h2>
+                <p>Kondisi ruang saat ini</p>
+              </div>
+            </div>
+
+            <div class="daftar-status-ruang-panel" id="daftarStatusRuangPanel"></div>
+          </section>
+        </div>
+        </div>
+
+        <div id="tampilanPengguna" hidden>
+          <div class="kepala-halaman-panel">
+            <div>
+              <div class="label-panel-kecil">PANEL PENGELOLA</div>
+              <h1 class="judul-panel">Data Pengguna</h1>
+              <p class="subjudul-panel">Mahasiswa yang sudah terdaftar di RuangKu. <a href="#" class="tautan-biru-panel">‹ Kembali ke dashboard</a></p>
+            </div>
+            <button type="button" class="tombol-tambah-ruang" onclick="bukaFormPengguna()">
+              <span>+</span> Tambah Pengguna
+            </button>
+          </div>
+
+          <section class="kotak-panel">
+            <div class="bungkus-tabel-panel">
+              <table class="tabel-panel">
+                <thead>
+                  <tr>
+                    <th>NIM</th>
+                    <th>NAMA</th>
+                    <th>EMAIL</th>
+                    <th>PROGRAM STUDI</th>
+                  </tr>
+                </thead>
+                <tbody id="bodyTabelPengguna"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="latar-modal-panel" id="modalTambahRuangPanel" hidden>
+    <div class="kartu-modal-panel" role="dialog" aria-modal="true" aria-labelledby="judulModalPanel">
+      <div class="kepala-modal-panel">
+        <h2 id="judulModalPanel">Tambah Ruang Baru</h2>
+        <button type="button" class="tombol-tutup-modal" onclick="tutupFormRuangPanel()" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="formTambahRuangPanel" onsubmit="simpanRuangPanelBaru(event)">
+        <div class="kolom-form-panel">
+          <label for="inputNamaRuangPanel">Nama Ruang</label>
+          <input type="text" id="inputNamaRuangPanel" placeholder="Contoh: Ruang C2" required />
+        </div>
+
+        <div class="kolom-form-panel">
+          <label for="inputLokasiRuangPanel">Lokasi / Gedung</label>
+          <input type="text" id="inputLokasiRuangPanel" placeholder="Contoh: Gedung C · Lantai 2" required />
+        </div>
+
+        <div class="baris-dua-kolom">
+          <div class="kolom-form-panel">
+            <label for="inputKapasitasPanel">Kapasitas (orang)</label>
+            <input type="number" id="inputKapasitasPanel" min="1" max="100" value="10" required />
+          </div>
+
+          <div class="kolom-form-panel">
+            <label for="inputStatusRuangPanel">Status</label>
+            <select id="inputStatusRuangPanel">
+              <option value="Tersedia" selected>Tersedia</option>
+              <option value="Digunakan">Digunakan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kolom-form-panel">
+          <label for="inputFileRuangPanel">Foto Ruangan / Kelas</label>
+          <img id="pratinjauFotoPanel" class="pratinjau-foto-panel" src="kerja kelompok.jpg" alt="Pratinjau foto ruang" />
+          <input type="file" id="inputFileRuangPanel" accept="image/*" onchange="pilihFotoRuangPanel(event)" />
+          <small class="pesan-form-panel" id="pesanFormPanel" role="alert"></small>
+          <label for="inputGambarRuangPanel">Atau pakai foto bawaan</label>
+          <select id="inputGambarRuangPanel" onchange="pilihFotoBawaanPanel()">
+            <option value="kerja kelompok.jpg" selected>Ruang Diskusi Kelompok (kerja kelompok.jpg)</option>
+            <option value="luas.jpg">Ruang Luas / Kelas (luas.jpg)</option>
+          </select>
+        </div>
+
+        <div class="kolom-form-panel">
+          <label for="inputJamPanel">Jam operasional</label>
+          <input type="text" id="inputJamPanel" value="08:00-17:00" placeholder="08:00-17:00" required />
+        </div>
+
+        <fieldset class="fasilitas-panel">
+          <legend>Fasilitas</legend>
+          <label><input type="checkbox" name="fasilitas" value="wifi" checked /> WiFi</label>
+          <label><input type="checkbox" name="fasilitas" value="colokan" checked /> Colokan</label>
+          <label><input type="checkbox" name="fasilitas" value="tv" /> TV</label>
+          <label><input type="checkbox" name="fasilitas" value="ac" /> AC</label>
+          <label><input type="checkbox" name="fasilitas" value="proyektor" /> Proyektor</label>
+        </fieldset>
+
+        <div class="aksi-modal-panel">
+          <button type="button" class="tombol-hapus-panel" id="tombolHapusRuangPanel" onclick="hapusRuangPanel()" hidden>Hapus Ruang</button>
+          <button type="button" class="tombol-batal-panel" onclick="tutupFormRuangPanel()">Batal</button>
+          <button type="submit" class="tombol-simpan-panel">Simpan Ruang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="latar-modal-panel" id="modalPengguna" hidden>
+    <div class="kartu-modal-panel" role="dialog" aria-modal="true" aria-labelledby="judulModalPengguna">
+      <div class="kepala-modal-panel">
+        <h2 id="judulModalPengguna">Tambah Pengguna Baru</h2>
+        <button type="button" class="tombol-tutup-modal" onclick="tutupFormPengguna()" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="formPengguna" onsubmit="simpanPengguna(event)">
+        <div class="kolom-form-panel">
+          <label for="penggunaNim">NIM</label>
+          <input type="text" id="penggunaNim" maxlength="30" required />
+        </div>
+        <div class="kolom-form-panel">
+          <label for="penggunaNama">Nama lengkap</label>
+          <input type="text" id="penggunaNama" maxlength="100" required />
+        </div>
+        <div class="kolom-form-panel">
+          <label for="penggunaEmail">Email</label>
+          <input type="email" id="penggunaEmail" maxlength="120" required />
+        </div>
+        <div class="kolom-form-panel">
+          <label for="penggunaProdi">Program studi</label>
+          <input type="text" id="penggunaProdi" maxlength="100" required />
+        </div>
+        <div class="kolom-form-panel">
+          <label for="penggunaSandi">Password awal (minimal 6 karakter)</label>
+          <input type="text" id="penggunaSandi" minlength="6" autocomplete="off" required />
+        </div>
+        <small class="pesan-form-panel" id="pesanFormPengguna" role="alert"></small>
+        <div class="aksi-modal-panel">
+          <button type="button" class="tombol-batal-panel" onclick="tutupFormPengguna()">Batal</button>
+          <button type="submit" class="tombol-simpan-panel">Simpan Pengguna</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="panel-admin.js?v=2"></script>
+</body>
+</html>

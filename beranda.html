@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangKu — Beranda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="beranda.css" />
+  <script src="auth.js"></script>
+  <script>RuangAuth.wajibUser();</script>
+</head>
+<body>
+  <div class="layout-beranda">
+    <!-- Sidebar -->
+    <aside class="sidebar-beranda">
+      <a href="beranda.html" class="brand-logo">
+        <span class="brand-diamond"><span></span></span>
+        <strong>Ruang<span>Ku</span></strong>
+      </a>
+
+      <nav class="nav-beranda" aria-label="Menu utama">
+        <div class="nav-label">MENU UTAMA</div>
+        <a href="beranda.html" class="nav-item active">
+          <span>⊞</span>
+          <span>Beranda</span>
+        </a>
+        <a href="reservasi-saya.html" class="nav-item">
+          <span>📅</span>
+          <span>Reservasi Saya</span>
+          <span class="nav-badge" id="badgeReservasiBeranda">2</span>
+        </a>
+        <a href="daftar-ruang.html" class="nav-item">
+          <span>🚪</span>
+          <span>Daftar Ruang</span>
+        </a>
+
+        <div class="nav-label">AKUN</div>
+        <a href="profil.html" class="nav-item">
+          <span>👤</span>
+          <span>Profil Saya</span>
+        </a>
+        <a href="#" class="nav-item" onclick="RuangAuth.keluarUser(); return false;">
+          <span>🔒</span>
+          <span>Keluar</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Area Utama -->
+    <div class="main-beranda">
+      <!-- Topbar -->
+      <header class="topbar-beranda">
+        <div class="cari-box">
+          <span class="cari-ikon">🔍</span>
+          <input
+            type="search"
+            id="inputCariBeranda"
+            placeholder="Cari nama ruang, lokasi, status, atau tanggal..."
+            oninput="onSaringBeranda()"
+          />
+        </div>
+
+        <div class="topbar-kanan">
+          <button type="button" class="notif-tombol" onclick="tampilNotifBeranda()" aria-label="Notifikasi">
+            🔔<span class="notif-titik"></span>
+          </button>
+          <span class="pemisah-vertikal"></span>
+          <a href="profil.html" class="profil-ringkas">
+            <span class="profil-inisial" id="inisialProfilBeranda">AP</span>
+            <span class="profil-teks">
+              <strong id="namaProfilBeranda">Anisa Putri</strong>
+              <small>Mahasiswa</small>
+            </span>
+            <span class="panah-profil">⌄</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Konten Beranda -->
+      <main class="konten-beranda">
+        <!-- Banner Sambutan -->
+        <section class="hero-banner" aria-label="Sambutan RuangKu">
+          <div class="hero-kiri">
+            <span class="hero-pill">SISTEM RESERVASI RUANG KAMPUS</span>
+            <h1>Temukan & Reservasi Ruang Belajar Lebih Mudah</h1>
+            <p>Cek ketersediaan ruangan secara langsung dan ajukan peminjaman untuk diskusi maupun kerja kelompok.</p>
+            <a href="#daftar-ruang" class="hero-cta">Jelajahi ruang ›</a>
+          </div>
+          <div class="hero-stat-ringkas">
+            <div class="hero-stat-item">
+              <strong id="heroTotalRuang">6</strong>
+              <span>Total Ruang</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong id="heroRuangTersedia">4</strong>
+              <span>Siap Dipakai</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian Ruang Tersedia -->
+        <section id="daftar-ruang" class="bagian-ruang-tersedia" aria-label="Ruang tersedia">
+          <div class="kepala-ruang-tersedia">
+            <div>
+              <h2>Ruang tersedia</h2>
+              <p>Pilih ruang yang paling sesuai dengan kebutuhanmu.</p>
+            </div>
+            <a href="daftar-ruang.html" class="link-lihat-semua">Lihat semua ›</a>
+          </div>
+
+          <div class="filter-ruang" role="search" aria-label="Filter ruang">
+            <div class="filter-item">
+              <label for="filterTanggal">Tanggal</label>
+              <input type="date" id="filterTanggal" onchange="onSaringBeranda()" />
+            </div>
+            <div class="filter-item">
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus" onchange="onSaringBeranda()">
+                <option value="semua">Semua status</option>
+                <option value="tersedia">Tersedia</option>
+                <option value="digunakan">Digunakan / penuh</option>
+              </select>
+            </div>
+            <button type="button" class="btn-reset-filter" id="btnResetFilter" onclick="resetFilterBeranda()" hidden>Reset</button>
+            <p class="info-hasil-filter" id="infoHasilBeranda" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="grid-kartu-ruang" id="gridRuangTersedia"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Form Reservasi (muncul saat klik Reservasi Sekarang) -->
+  <div class="overlay-reservasi" id="overlayReservasi" hidden onclick="tutupOverlayReservasi(event)">
+    <section class="kartu-reservasi" role="dialog" aria-modal="true" aria-labelledby="judulRuangModal">
+      <div class="banner-reservasi">
+        <img
+          id="fotoRuangModal"
+          src="kerja kelompok.jpg"
+          alt="Foto ruang"
+          onerror="this.onerror=null; this.src='kerja kelompok.jpg';"
+        />
+        <span class="badge-status-modal" id="statusRuangModal">Tersedia</span>
+        <button type="button" class="btn-tutup-modal" onclick="tutupFormReservasi()" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <div class="isi-reservasi">
+        <div class="label-atas-modal">RESERVASI RUANG</div>
+        <h3 id="judulRuangModal">Ruang A1</h3>
+        <p class="lokasi-modal" id="lokasiRuangModal">Gedung A Lt. 1</p>
+
+        <div class="fasilitas-modal" id="fasilitasRuangModal"></div>
+
+        <form id="formReservasiModal" onsubmit="simpanReservasiBaru(event)">
+          <div class="baris-form-2">
+            <div class="field-form" style="grid-column:1/-1">
+              <label for="tglReservasi">Tanggal</label>
+              <input type="date" id="tglReservasi" required onchange="perbaruiInfoJam()" />
+            </div>
+
+            <div class="field-form">
+                <label for="jamMulaiReservasi">Jam mulai</label>
+                <input type="time" id="jamMulaiReservasi" value="09:00" required />
+              </div>
+
+              <div class="field-form">
+                <label for="jamSelesaiReservasi">Jam selesai</label>
+                <input type="time" id="jamSelesaiReservasi" value="11:00" required />
+              </div>
+          </div>
+
+          <div class="baris-form-2">
+            <div class="field-form">
+              <label for="jmlOrangReservasi">Jumlah orang</label>
+              <input type="number" id="jmlOrangReservasi" min="1" max="100" value="3" required />
+            </div>
+
+            <div class="field-form">
+              <label for="keperluanReservasi">Keperluan</label>
+              <select id="keperluanReservasi" required>
+                <option value="Belajar kelompok" selected>Belajar kelompok</option>
+                <option value="Diskusi tugas PBL">Diskusi tugas PBL</option>
+                <option value="Rapat organisasi">Rapat organisasi</option>
+                <option value="Presentasi / latihan">Presentasi / latihan</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="infoJamReservasi" style="margin:0 0 12px;font-size:12px;color:#6b7280;"></p>
+
+          <button type="submit" class="btn-konfirmasi-modal">
+            Konfirmasi Reservasi ›
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="pencarian.js"></script>
+  <script src="beranda.js"></script>
+</body>
+</html>
